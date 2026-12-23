@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Добірка фільмів для вечора: різдвяні, комедії, сімейні, драми й українське кіно. Пошук за назвою та випадковий вибір.">
+    <title>Що подивитися ввечері?</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main>
+        <div class="banner">
+            <img src="images/banner.webp" alt="Стіна з ретротелевізорами, на екранах яких показують кіно" width="2048" height="1365">
+        </div>
+        <div class="container intro">
+            <h1>Що подивитися ввечері?</h1>
+            <p>Який сьогодні настрій? Обирай свій фільм з будь-якого жанру.</p>
+        </div>
+        <section class="container catalog" id="catalog" aria-labelledby="catalog-title">
+            <!-- кнопки категорій -->
+            <div class="categories" role="group" aria-label="Категорії фільмів">
+                <button type="button" class="active" data-category="all" aria-pressed="true">Усі</button>
+                <button type="button" data-category="christmas" aria-pressed="false">Різдвяні</button>
+                <button type="button" data-category="comedy" aria-pressed="false">Комедії</button>
+                <button type="button" data-category="family" aria-pressed="false">Сімейні</button>
+                <button type="button" data-category="drama" aria-pressed="false">Драми</button>
+                <button type="button" data-category="ukrainian" aria-pressed="false">Українські</button>
+            </div>
+            <!-- пошук та випадковий вибір -->
+            <form class="tools" id="search-form" role="search" autocomplete="off">
+                <div class="search">
+                    <label for="search">Пошук за назвою</label>
+                    <input type="search" id="search" autocomplete="off" placeholder="Наприклад, Один вдома">
+                </div>
+                <button class="search-button" type="submit">Пошук</button>
+                <button class="random-button" id="random-button" type="button">Обрати випадково</button>
+            </form>
+            <h2 id="catalog-title">Добірка для твого вечора</h2>
+            <p id="count" role="status">Знайдено фільмів: 24</p>
+            <p id="empty" hidden>Нічого не знайдено. Спробуй іншу назву або категорію «Усі».</p>
+            <!-- картки фільмів -->
+            <div class="movies">
+                <article class="movie" data-genres="christmas family">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/ir4i6jQfMQlUU5kWu8ktn7Ino2d.jpg" alt="Постер фільму «Один вдома»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Один вдома</h3>
+                        <p class="details">1990, різдвяний, сімейний</p>
+                        <p>Кевін залишається вдома сам на Різдво й захищає будинок від двох невдалих грабіжників.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="christmas comedy family">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/7a7s7peztPxqNT4NdxAofl4VNIt.jpg" alt="Постер фільму «Ельф»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Ельф</h3>
+                        <p class="details">2003, різдвяний, комедія, сімейний</p>
+                        <p>Бадді виріс серед ельфів на Північному полюсі. Подорослішавши, він їде до Нью-Йорка шукати свого батька.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="christmas comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/64ax8zNppSPFA7GopOf8yMfjrwL.jpg" alt="Постер фільму «Реальна любов»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Реальна любов</h3>
+                        <p class="details">2003, різдвяний, комедія</p>
+                        <p>Напередодні Різдва переплітаються історії людей, які закохуються, сумніваються та намагаються бути разом.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="christmas family">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/3omA6lu2tXzRTSocA1fSMrYXl61.jpg" alt="Постер фільму «Ґрінч»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Ґрінч</h3>
+                        <p class="details">2018, різдвяний, сімейний</p>
+                        <p>Буркотливий Ґрінч задумує вкрасти Різдво в мешканців сусіднього містечка, але зустріч із дівчинкою змінює його плани.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="christmas family">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/fKnilr2m8Rx7J18Yislz5v6Oc7H.jpg" alt="Постер фільму «Клаус»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Клаус</h3>
+                        <p class="details">2019, різдвяний, сімейний</p>
+                        <p>Листоноша потрапляє до непривітного містечка й знайомиться із самітником, який виготовляє іграшки.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/pPXywNUw6fyTZ53jw7LP6Y4i9M7.jpg" alt="Постер фільму «Зависнути у Палм-Спрінґз»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Зависнути у Палм-Спрінґз</h3>
+                        <p class="details">2020, комедія</p>
+                        <p>Двоє гостей весілля опиняються в часовій петлі та змушені знову й знову проживати той самий день.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/aEDv2rUthAkz8mfjBljIZX0Fq52.jpg" alt="Постер фільму «Завжди кажи «Так»»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Завжди кажи «Так»</h3>
+                        <p class="details">2008, комедія</p>
+                        <p>Карл вирішує відповідати «так» на будь-які пропозиції. Нове правило приносить йому знайомства та несподівані пригоди.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="comedy ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/a7LwUb4IDzRnS0uMZLuF6JCXmIB.jpg" alt="Постер фільму «Скажене весілля»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Скажене весілля</h3>
+                        <p class="details">2018, комедія, український</p>
+                        <p>Батько готується до весілля доньки, але знайомство з її французьким нареченим перевертає всі його плани.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="comedy ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/okqn4FlLKzolYPPBTX4NpoivzYO.jpg" alt="Постер фільму «Мої думки тихі»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Мої думки тихі</h3>
+                        <p class="details">2019, комедія, український</p>
+                        <p>Звукорежисер Вадим вирушає на Закарпаття записувати голоси тварин. Компанію в дорозі йому складає мама.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="family comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/tWP9IaF0Xmfrzi08v0R67V0rOAF.jpg" alt="Постер фільму «Пригоди Паддінгтона»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Пригоди Паддінгтона</h3>
+                        <p class="details">2014, сімейний, комедія</p>
+                        <p>Ведмедик із Перу приїздить до Лондона й знаходить нову родину. Його добрі наміри постійно обертаються кумедними пригодами.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="family">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/eQqi1KtE5arIwyzYdBluKozIj9t.jpg" alt="Постер фільму «Коко»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Коко</h3>
+                        <p class="details">2017, сімейний</p>
+                        <p>Міґель мріє стати музикантом. Опинившись у світі померлих, він розкриває давню таємницю своєї родини.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="family comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/HpOwXODa5O9XmRhBIzK4YbbsaW.jpg" alt="Постер фільму «Джуманджі: Наступний рівень»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Джуманджі: Наступний рівень</h3>
+                        <p class="details">2019, сімейний, комедія</p>
+                        <p>Друзі знову потрапляють у світ відеогри. Цього разу правила змінюються, а до пригод долучаються нові учасники.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="family comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/eaL5EqoYyicttxwEkzx3Ohpp0Un.jpg" alt="Постер фільму «Рататуй»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Рататуй</h3>
+                        <p class="details">2007, сімейний, комедія</p>
+                        <p>Щур Ремі мріє готувати у французькому ресторані. Випадкова зустріч із молодим працівником кухні дає йому такий шанс.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="family">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/m0yS5wGtZkIX0chMarijkQsUKC2.jpg" alt="Постер фільму «Мій сусід Тоторо»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Мій сусід Тоторо</h3>
+                        <p class="details">1988, сімейний</p>
+                        <p>Дві сестри переїздять до сільського будинку та знайомляться з доброзичливим лісовим духом Тоторо.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/6BRshOK03BnxTedpAhZl2yZBLTY.jpg" alt="Постер фільму «Втеча з Шоушенка»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Втеча з Шоушенка</h3>
+                        <p class="details">1994, драма</p>
+                        <p>Банкір Енді потрапляє до в’язниці за злочин, якого не скоював. Дружба й надія допомагають йому вистояти.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/u9y5ggnkXlhF6lovwbh6Cb0fWhm.jpg" alt="Постер фільму «Зелена книга»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Зелена книга</h3>
+                        <p class="details">2018, драма, комедія</p>
+                        <p>Піаніст Дон Ширлі та його водій вирушають у концертний тур півднем США. Подорож поступово зближує дуже різних людей.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama comedy">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/zH6pl2chTsiO8MXRSLrYySUNSGD.jpg" alt="Постер фільму «1+1»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>1+1</h3>
+                        <p class="details">2011, драма, комедія</p>
+                        <p>Заможний Філіпп наймає доглядальником Дрісса. Попри різні характери й досвід, між ними виникає дружба.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/6NExTydAGWbtv6Gyt2cNfcmjhby.jpg" alt="Постер фільму «У гонитві за щастям»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>У гонитві за щастям</h3>
+                        <p class="details">2006, драма</p>
+                        <p>Кріс сам виховує сина й намагається здобути роботу, яка допоможе їм вибратися зі скрути.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/71YIw64QsuofK4Q0oGFN6yxYKyD.jpg" alt="Постер фільму «Товариство мертвих поетів»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Товариство мертвих поетів</h3>
+                        <p class="details">1989, драма</p>
+                        <p>Новий учитель літератури надихає учнів суворої школи мислити самостійно та шукати власний шлях.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/dNH0rfIuz3XehqUIvGNnVLfATI7.jpg" alt="Постер фільму «Люксембург, Люксембург»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Люксембург, Люксембург</h3>
+                        <p class="details">2022, драма, український</p>
+                        <p>Брати-близнюки дізнаються, що їхній давно відсутній батько перебуває в Люксембурзі. Кожен по-своєму сприймає можливу зустріч.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="family ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/5ELbK0xffYuVtTlxJGRY2wViglM.jpg" alt="Постер фільму «Мавка. Лісова пісня»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Мавка. Лісова пісня</h3>
+                        <p class="details">2023, сімейний, український</p>
+                        <p>Лісова Мавка закохується в музиканта Лукаша й опиняється перед вибором між почуттями та захистом свого світу.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/gcDtCVANU3sjl7wdTNzu4BSYsMN.jpg" alt="Постер фільму «Довбуш»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Довбуш</h3>
+                        <p class="details">2023, драма, український</p>
+                        <p>Олекса Довбуш стає на чолі опришків у Карпатах і бореться проти несправедливості та влади панів.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/2fhVLIB8wnfRRJvxdSKxT97BQt6.jpg" alt="Постер фільму «Памфір»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Памфір</h3>
+                        <p class="details">2022, драма, український</p>
+                        <p>Чоловік повертається до родини на Буковину. Щоб допомогти синові, він знову стикається з небезпечним минулим.</p>
+                    </div>
+                </article>
+                <article class="movie" data-genres="drama ukrainian">
+                    <img src="https://media.themoviedb.org/t/p/w300_and_h450_face/pzG0Jlka021bYsrbiPN2a7jVePt.jpg" alt="Постер фільму «Я і Фелікс»" width="300" height="450" loading="lazy">
+                    <div class="movie-info">
+                        <h3>Я і Фелікс</h3>
+                        <p class="details">2022, драма, український</p>
+                        <p>Підліток Тимофій дорослішає в Україні 1990-х. На його життя впливають друзі, родина та непростий знайомий бабусі Фелікс.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>    <!-- нижня частина сайту -->
+        <div class="container">
+            <p>Кіно на вечір. Лабораторна робота №5</p>
+            <p class="sources">Постери та відомості про фільми: <a href="https://www.themoviedb.org/">TMDB</a>. Фото банера: <a href="https://unsplash.com/photos/mbe_F4rTxOc">Zeg Young / Unsplash</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>
